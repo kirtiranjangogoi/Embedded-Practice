@@ -1,0 +1,38 @@
+# My Arduino Mistakes (and what I learned)
+
+## Button logic
+| What I did | What was wrong | Right way |
+|---|---|---|
+| Always set `ledstate = true` | LED could never turn off | `ledstate = !ledstate;` flips it |
+| `ledstate =! false` | Flipped a fixed value, not the LED's state | Flip the variable itself |
+| `lastButton = HIGH` | Program forgot what the button really did | `lastButton = nowButton;` |
+| `if (button == HIGH)` to detect a press | HIGH means NOT pressed | Pressed = `LOW` |
+| Used `early = true` with no `if` | It never checked the button | Wrap it in `if (button == LOW)` |
+
+## Functions and values
+| What I did | What was wrong | Right way |
+|---|---|---|
+| `bool x = digitalWrite(...)` | `digitalWrite` gives nothing back | Just call it |
+| `digitalWrite(LED, random(...))` | Used a wait time as an on/off value | Put it in `delay(random(...))` |
+| `millis(press)` | `millis()` takes no input | `millis()` only |
+
+## Typing mistakes
+| What I did | What was wrong | Right way |
+|---|---|---|
+| `sertup()` | Typo, so setup never ran | `setup()` |
+| `println(...)` | Missing `Serial.` | `Serial.println(...)` |
+| `serial.begin()` | Capital letter matters | `Serial.begin()` |
+| `while (x = LOW)` | `=` assigns, `==` compares | Use `==` |
+| `Serial.print("Too Early")` | No new line | `Serial.println(...)` |
+
+## Planning mistakes
+| What I did | What was wrong | Right way |
+|---|---|---|
+| Added a second random delay | Wait happened twice | Delete the extra delay |
+| Code stopped after `tOn = millis();` | Never waited for the press or printed | Add wait, calculate time, print |
+
+## Quick checklist before running
+1. Pressed = LOW, released = HIGH (with `INPUT_PULLUP`).
+2. `==` to compare, `=` to assign.
+3. Check spelling and capital letters.
+4. Write the steps in words first, then code.
