@@ -1,9 +1,6 @@
 const int LED = 2;
 const int BUTTON = 4;
 
-bool ledstate = false;
-bool lastButton = HIGH;
-
 void setup()
 {
   pinMode(LED,OUTPUT);
@@ -11,11 +8,10 @@ void setup()
 }
 void loop()
 {
-  bool nowButton= digitalRead(BUTTON);
-  if (lastButton == HIGH && nowButton == LOW){
-    ledstate = !ledstate;
-    digitalWrite(LED, ledstate);
+  if (digitalRead(BUTTON)==LOW){
+    digitalWrite(LED,HIGH);
   }
-  lastButton=nowButton;
-  delay(50);
+  else{
+    digitalWrite(LED,LOW);
+  }
 }
