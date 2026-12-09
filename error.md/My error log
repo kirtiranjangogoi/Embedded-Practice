@@ -1,4 +1,4 @@
-# My Arduino Mistakes (and what I learned)
+# My ESP32 Mistakes (and what I learned)
 
 ## Button logic
 | What I did | What was wrong | Right way |
@@ -36,3 +36,15 @@
 2. `==` to compare, `=` to assign.
 3. Check spelling and capital letters.
 4. Write the steps in words first, then code.
+
+## Arrays and loops
+| What I did | What was wrong | Right way |
+|---|---|---|
+| `for (int i = n; i > 0; i--)` | `leds[n]` is outside the array | Start at `n - 1` (or `n - 2` to avoid a repeat) |
+| `pos = pos + 1` with a `dir` variable | `dir` was never used | `pos = pos + dir` |
+| Checked `pos == n` for the end | Index `n` is outside the array | The ends are `0` and `n - 1` |
+
+## Wiring
+| What I did | What was wrong | Right way |
+|---|---|---|
+| Connected LED cathodes incorrectly | LEDs did not light in order | Each LED: own resistor on its pin, cathode to GND |
