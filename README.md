@@ -11,3 +11,4 @@ Esp32 Practice Problems (Wokwi)
 08 Knight Rider using millis() instead of delay()
 09 Knight Rider with start and stop
 10 Knight Rider with speed control
+11 Oled seconds counter
